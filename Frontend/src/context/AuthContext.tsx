@@ -9,6 +9,7 @@ interface UserInfo {
   email: string;
   role: string;
   token: string;
+  phone?: string;
 }
 
 interface AuthContextType {
