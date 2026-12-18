@@ -28,7 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${inter.variable} scroll-smooth light`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${montserrat.variable} ${inter.variable} scroll-smooth light`}
+    >
       <body className="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-prestige-gold selection:text-deep-navy">
         <AuthProvider>
           <CartProvider>
