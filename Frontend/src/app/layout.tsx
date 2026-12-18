@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -15,11 +18,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LuxeRegistry",
-  description: "Curated Excellence.",
+  title: "DropDash — Digital Products Delivered by Email",
+  description: "Curated digital products with admin-verified acceptance and direct email delivery.",
 };
-
-import { AuthProvider } from "@/context/AuthContext";
 
 export default function RootLayout({
   children,
@@ -28,9 +29,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${montserrat.variable} ${inter.variable} scroll-smooth light`}>
-      <body className="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-prestige-gold selection:text-deep-navy">
+      <body className="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-prestige-gold selection:text-deep-navy">
         <AuthProvider>
-          {children}
+          <CartProvider>
+            {children}
+            <CartDrawer />
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

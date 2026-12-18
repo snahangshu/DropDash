@@ -3,7 +3,10 @@ import {
   addOrder,
   getMyOrders,
   getOrders,
-  updateOrderToDelivered
+  acceptOrder,
+  updateOrderToDelivered,
+  cancelOrder,
+  trackOrder,
 } from '../controllers/orderController';
 import { protect, admin } from '../middleware/authMiddleware';
 
@@ -14,7 +17,10 @@ router.route('/')
   .get(protect, admin, getOrders);
 
 router.route('/myorders').get(protect, getMyOrders);
+router.route('/track').post(trackOrder);
 
+router.route('/:id/accept').put(protect, admin, acceptOrder);
 router.route('/:id/deliver').put(protect, admin, updateOrderToDelivered);
+router.route('/:id/cancel').put(protect, admin, cancelOrder);
 
 export default router;

@@ -12,20 +12,31 @@ const generateToken = (id: string) => {
 export const registerUser = async (req: Request, res: Response) => {
   try {
     const { name, email, password } = req.body;
+    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 
-    const userExists = await User.findOne({ email });
-    if (userExists) {
-      return res.status(400).json({ message: 'User already exists' });
+    if (!name || !normalizedEmail || !password) {
+      return res.status(400).json({ message: 'Name, email, and password are required' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ message: 'Please enter a valid email address' });
+    }
+    if (String(password).length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
     }
 
-    const user = await User.create({ name, email, password });
+    const userExists = await User.findOne({ email: normalizedEmail });
+    if (userExists) {
+      return res.status(400).json({ message: 'An account with this email already exists' });
+    }
+
+    const user = await User.create({ name: String(name).trim(), email: normalizedEmail, password });
     if (user) {
       res.status(201).json({
         _id: user._id,
         name: user.name,
         email: user.email,
         role: user.role,
-        token: generateToken(user._id as string),
+        token: generateToken(String(user._id)),
       });
     } else {
       res.status(400).json({ message: 'Invalid user data' });
@@ -38,15 +49,20 @@ export const registerUser = async (req: Request, res: Response) => {
 export const authUser = async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 
-    const user = await User.findOne({ email });
+    if (!normalizedEmail || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+
+    const user = await User.findOne({ email: normalizedEmail });
     if (user && (await user.matchPassword(password))) {
       res.json({
         _id: user._id,
         name: user.name,
         email: user.email,
         role: user.role,
-        token: generateToken(user._id as string),
+        token: generateToken(String(user._id)),
       });
     } else {
       res.status(401).json({ message: 'Invalid email or password' });
@@ -109,7 +125,7 @@ export const verifyOtp = async (req: Request, res: Response) => {
       phone: user.phone,
       email: user.email,
       role: user.role,
-      token: generateToken(user._id as string),
+      token: generateToken(String(user._id)),
     });
   } catch (error: any) {
     res.status(500).json({ message: error.message });

@@ -6,6 +6,7 @@ export interface IProduct extends Document {
   price: number;
   originalPrice?: number;
   imageUrl: string;
+  videoUrl?: string;
   images?: string[];
   colors?: string[];
   specifications?: string[];
@@ -17,6 +18,8 @@ export interface IProduct extends Document {
   sku?: string;
   sourceApp?: string; // e.g., Meesho, AliExpress
   stock: number;
+  rating: number;
+  numReviews: number;
 }
 
 const productSchema = new Schema<IProduct>(
@@ -26,6 +29,7 @@ const productSchema = new Schema<IProduct>(
     price: { type: Number, required: true, default: 0 },
     originalPrice: { type: Number },
     imageUrl: { type: String, required: true },
+    videoUrl: { type: String },
     images: [{ type: String }],
     colors: [{ type: String }],
     specifications: [{ type: String }],
@@ -37,6 +41,8 @@ const productSchema = new Schema<IProduct>(
     sku: { type: String },
     sourceApp: { type: String },
     stock: { type: Number, required: true, default: 0 },
+    rating: { type: Number, default: 0, min: 0, max: 5 },
+    numReviews: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }
 );

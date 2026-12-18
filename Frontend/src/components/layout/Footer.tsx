@@ -1,75 +1,60 @@
 import Link from "next/link";
-import { Mail, Share } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full pt-24 pb-12 bg-deep-navy dark:bg-ink-black text-pure-white dark:text-surface-variant">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        {/* Brand & Copyright */}
-        <div className="col-span-1 md:col-span-1 mb-8 md:mb-0">
-          <Link href="/" className="font-headline-md text-headline-md text-prestige-gold block mb-4">
-            LuxeRegistry
+    <footer className="w-full bg-deep-navy text-white border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <Link href="/" className="font-headline-md text-xl font-bold text-white tracking-tight">
+            dropdash.in
           </Link>
-          <p className="font-label-sm text-label-sm text-surface-variant/70">
-            © {new Date().getFullYear()} LuxeRegistry. All rights reserved. Curated Excellence.
+          <p className="text-sm text-white/70 mt-3 max-w-xs">
+            Curated digital products reviewed by our team and delivered directly to your email.
+          </p>
+          <p className="text-xs text-white/50 mt-5">
+            &copy; {new Date().getFullYear()} DropDash. All rights reserved.
           </p>
         </div>
 
-        {/* Links Column 1 */}
-        <div className="col-span-1">
-          <h4 className="font-label-md text-label-md text-pure-white mb-4 uppercase tracking-wider">Support</h4>
-          <ul className="space-y-3">
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-prestige-gold mb-4">
+            Store
+          </h4>
+          <ul className="space-y-2.5 text-sm text-white/80">
             <li>
-              <Link href="/track-order" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                Track Order
+              <Link href="/products" className="hover:text-white transition-colors">
+                Browse Catalog
               </Link>
             </li>
             <li>
-              <Link href="#" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                FAQs
+              <Link href="/orders" className="hover:text-white transition-colors">
+                My Orders
               </Link>
             </li>
             <li>
-              <Link href="#" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                Contact Us
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Links Column 2 */}
-        <div className="col-span-1">
-          <h4 className="font-label-md text-label-md text-pure-white mb-4 uppercase tracking-wider">Legal</h4>
-          <ul className="space-y-3">
-            <li>
-              <Link href="#" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                Shipping Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                Terms of Service
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="font-label-sm text-label-sm text-surface-variant/70 hover:text-prestige-gold transition-colors duration-200">
-                Privacy
+              <Link href="/track-order" className="hover:text-white transition-colors">
+                Check Order Status
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Social/Newsletter Placeholder */}
-        <div className="col-span-1">
-          <h4 className="font-label-md text-label-md text-pure-white mb-4 uppercase tracking-wider">Stay Connected</h4>
-          <div className="flex space-x-4">
-            <Link href="#" className="text-surface-variant/70 hover:text-prestige-gold transition-colors">
-              <Mail className="w-5 h-5" />
-            </Link>
-            <Link href="#" className="text-surface-variant/70 hover:text-prestige-gold transition-colors">
-              <Share className="w-5 h-5" />
-            </Link>
-          </div>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-prestige-gold mb-4">
+            Account
+          </h4>
+          <ul className="space-y-2.5 text-sm text-white/80">
+            <li>
+              <Link href="/login" className="hover:text-white transition-colors">
+                Sign In
+              </Link>
+            </li>
+            <li>
+              <Link href="/register" className="hover:text-white transition-colors">
+                Create Account
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>
